@@ -1,7 +1,10 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:macro name="laser_scanner" params="parent x y z">
+  <xacro:macro name="laser_scanner" params="parent x y z robot_name:=''">
+    <!-- Compute prefix for frame_id and topic -->
+    <xacro:property name="lfp" value="${robot_name + '/' if robot_name != '' else ''}"/>
+
     <link name="laser_scan_link">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -33,11 +36,11 @@
     <gazebo reference="laser_scan_link">
       <sensor name="laser_scanner" type="gpu_lidar">
         <pose>0 0 0 0 0 0</pose>
-        <topic>scan</topic>
+        <topic>${'/' + robot_name + '/scan' if robot_name != '' else 'scan'}</topic>
         <update_rate>10</update_rate>
         <always_on>true</always_on>
         <visualize>true</visualize>
-        <gz_frame_id>laser_scan_link</gz_frame_id>
+        <gz_frame_id>${lfp}laser_scan_link</gz_frame_id>
         <lidar>
           <scan>
             <horizontal>

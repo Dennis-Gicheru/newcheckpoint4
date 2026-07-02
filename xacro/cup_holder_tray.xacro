@@ -11,12 +11,12 @@
       parent -> link to attach to
       z      -> joint origin height in the parent frame
   -->
-  <xacro:macro name="cup_holder_tray" params="parent z">
+  <xacro:macro name="cup_holder_tray" params="parent z color:='blue'">
     <link name="cup_holder_tray">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
         <geometry><cylinder radius="${tray_radius}" length="${tray_thickness}"/></geometry>
-        <material name="body_blue"/>
+        <material name="body_${color}"/>
       </visual>
       <collision>
         <origin xyz="0 0 0" rpy="0 0 0"/>

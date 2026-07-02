@@ -3,11 +3,21 @@
 <robot name="barista_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <!-- ===================== ARGUMENTS ===================== -->
-  <!-- include_laser defaults to true; set false to build without the lidar -->
   <xacro:arg name="include_laser" default="true"/>
+  <!-- Multi-robot: set robot_name to namespace Gazebo topics + TF frames.
+       Leave empty for single-robot backward compat. -->
+  <xacro:arg name="robot_name"  default=""/>
+  <xacro:arg name="robot_color" default="blue"/>   <!-- "blue" or "red" -->
+
+  <!-- ===================== COMPUTED PREFIXES ===================== -->
+  <xacro:property name="robot_name_val"  value="$(arg robot_name)"/>
+  <xacro:property name="robot_color_val" value="$(arg robot_color)"/>
+  <!-- Frame prefix: "" (single) or "rick/" (multi) -->
+  <xacro:property name="fp" value="${robot_name_val + '/' if robot_name_val != '' else ''}"/>
 
   <!-- ===================== MATERIALS ===================== -->
   <material name="body_blue"><color rgba="0.10 0.35 0.75 1.0"/></material>
+  <material name="body_red"><color rgba="0.80 0.10 0.10 1.0"/></material>
   <material name="tray_white"><color rgba="0.92 0.92 0.92 1.0"/></material>
   <material name="dark_grey"><color rgba="0.15 0.15 0.15 1.0"/></material>
   <material name="metal_grey"><color rgba="0.55 0.55 0.55 1.0"/></material>
@@ -32,7 +42,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry><cylinder radius="${body_radius}" length="${body_length}"/></geometry>
-      <material name="body_blue"/>
+      <material name="body_${robot_color_val}"/>
     </visual>
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -77,11 +87,13 @@
   <!-- ===================== CUP HOLDER TRAY ===================== -->
   <!-- z = body_top + rod_length + tray_thickness/2 -->
   <xacro:cup_holder_tray parent="base_link"
-                         z="${body_length/2 + rod_length + tray_thickness/2}"/>
+                         z="${body_length/2 + rod_length + tray_thickness/2}"
+                         color="${robot_color_val}"/>
 
   <!-- ===================== LASER SCANNER (conditional) ===================== -->
   <xacro:if value="$(arg include_laser)">
-    <xacro:laser_scanner parent="base_link" x="0.08" y="0" z="${body_length/2}"/>
+    <xacro:laser_scanner parent="base_link" x="0.08" y="0" z="${body_length/2}"
+                         robot_name="${robot_name_val}"/>
   </xacro:if>
 
   <!-- ===================== DIFFERENTIAL DRIVE (Harmonic) ===================== -->
@@ -93,11 +105,13 @@
       <wheel_separation>${2 * (body_radius + wheel_width/2)}</wheel_separation>
       <wheel_radius>${wheel_radius}</wheel_radius>
       <odom_publish_frequency>30</odom_publish_frequency>
-      <topic>cmd_vel</topic>
-      <odom_topic>odom</odom_topic>
+      <!-- Single robot: relative topics (cmd_vel, odom).
+           Multi robot: absolute topics (/rick/cmd_vel, /rick/odom). -->
+      <topic>${'/' + robot_name_val + '/cmd_vel' if robot_name_val != '' else 'cmd_vel'}</topic>
+      <odom_topic>${'/' + robot_name_val + '/odom' if robot_name_val != '' else 'odom'}</odom_topic>
       <tf_topic>/tf</tf_topic>
-      <frame_id>odom</frame_id>
-      <child_frame_id>base_link</child_frame_id>
+      <frame_id>${fp}odom</frame_id>
+      <child_frame_id>${fp}base_link</child_frame_id>
     </plugin>
   </gazebo>
 

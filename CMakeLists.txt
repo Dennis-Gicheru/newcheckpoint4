@@ -7,8 +7,6 @@ endif()
 
 find_package(ament_cmake REQUIRED)
 
-# Install all resource directories into the package share folder.
-# (xacro/ is created in Task 2; harmless if empty now.)
 install(
   DIRECTORY urdf launch rviz worlds meshes xacro
   DESTINATION share/${PROJECT_NAME}

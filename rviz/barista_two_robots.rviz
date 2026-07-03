@@ -190,8 +190,8 @@ Visualization Manager:
       Position Transformer: XYZ
       Selectable: true
       Size (Pixels): 3
-      Size (m): 0.009999999776482582
-      Style: Flat Squares
+      Size (m): 0.02500000037252903
+      Style: Spheres
       Topic:
         Depth: 5
         Durability Policy: Volatile
@@ -219,7 +219,11 @@ Visualization Manager:
           Value: true
         morty/laser_scan_link:
           Value: true
+        morty/left_wheel:
+          Value: true
         morty/odom:
+          Value: true
+        morty/right_wheel:
           Value: true
         morty/standoff_rod_1:
           Value: true
@@ -239,7 +243,11 @@ Visualization Manager:
           Value: true
         rick/laser_scan_link:
           Value: true
+        rick/left_wheel:
+          Value: true
         rick/odom:
+          Value: true
+        rick/right_wheel:
           Value: true
         rick/standoff_rod_1:
           Value: true
@@ -268,6 +276,10 @@ Visualization Manager:
                 {}
               morty/laser_scan_link:
                 {}
+              morty/left_wheel:
+                {}
+              morty/right_wheel:
+                {}
               morty/standoff_rod_1:
                 {}
               morty/standoff_rod_2:
@@ -285,6 +297,10 @@ Visualization Manager:
               rick/front_caster:
                 {}
               rick/laser_scan_link:
+                {}
+              rick/left_wheel:
+                {}
+              rick/right_wheel:
                 {}
               rick/standoff_rod_1:
                 {}
@@ -401,7 +417,11 @@ Visualization Manager:
           Value: true
         morty/laser_scan_link:
           Value: true
+        morty/left_wheel:
+          Value: true
         morty/odom:
+          Value: true
+        morty/right_wheel:
           Value: true
         morty/standoff_rod_1:
           Value: true
@@ -421,7 +441,11 @@ Visualization Manager:
           Value: true
         rick/laser_scan_link:
           Value: true
+        rick/left_wheel:
+          Value: true
         rick/odom:
+          Value: true
+        rick/right_wheel:
           Value: true
         rick/standoff_rod_1:
           Value: true
@@ -450,6 +474,10 @@ Visualization Manager:
                 {}
               morty/laser_scan_link:
                 {}
+              morty/left_wheel:
+                {}
+              morty/right_wheel:
+                {}
               morty/standoff_rod_1:
                 {}
               morty/standoff_rod_2:
@@ -467,6 +495,10 @@ Visualization Manager:
               rick/front_caster:
                 {}
               rick/laser_scan_link:
+                {}
+              rick/left_wheel:
+                {}
+              rick/right_wheel:
                 {}
               rick/standoff_rod_1:
                 {}
@@ -546,7 +578,7 @@ Visualization Manager:
       Position Transformer: XYZ
       Selectable: true
       Size (Pixels): 3
-      Size (m): 0.009999999776482582
+      Size (m): 0.02500000037252903
       Style: Spheres
       Topic:
         Depth: 5

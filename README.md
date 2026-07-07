@@ -1,53 +1,32 @@
-# barista_robot_description
+# Checkpoint 4 — TF for ROS 2
 
-URDF / Xacro description of the **Barista robot** — a differential-drive mobile base with a cup-holder tray on standoff rods and a planar laser scanner. Spawns in Gazebo with RViz. (The Construct, Checkpoint 3.)
+Multi-robot simulation and TF-based chase. ROS 2 Jazzy + Gazebo Harmonic.
 
-## Environment
+## Packages
 
-- **ROS 2 Jazzy**
-- **Gazebo Harmonic** (`gz sim`) via `ros_gz_sim` / `ros_gz_bridge`
-
-## Layout
-
-```
-urdf/    barista_robot_model.urdf          # Task 1: raw URDF
-xacro/   barista_robot_model.urdf.xacro    # Task 2: main file
-         drive_wheel / caster_wheel / standoff_rod / cup_holder_tray / laser_scanner .xacro
-launch/  barista_urdf.launch.py            # Task 1 launch
-         barista_xacro.launch.py           # Task 2 launch
-worlds/  empty.sdf      meshes/  (laser mesh)      rviz/  barista.rviz
-```
-
-## Build
-
-```bash
-cd ~/ros2_ws
-colcon build --symlink-install --packages-select barista_robot_description
-source install/setup.bash
-```
+| Package | Description |
+|---|---|
+| `barista_robot_description` | Parameterized xacro model, multi-robot launch (`barista_two_robots.launch.py`) |
+| `robot_chase` | C++ node — Rick chases Morty via TF lookup + proportional control |
 
 ## Run
 
 ```bash
-# Task 1 (raw URDF)
-ros2 launch barista_robot_description barista_urdf.launch.py
+# Launch both robots
+ros2 launch barista_robot_description barista_two_robots.launch.py
 
-# Task 2 (xacro)
-ros2 launch barista_robot_description barista_xacro.launch.py
+# Start chase
+ros2 run robot_chase robot_chase
 
-# Task 2 without the laser (no /scan published)
-ros2 launch barista_robot_description barista_xacro.launch.py include_laser:=false
+# Drive Morty
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args --remap cmd_vel:=/morty/cmd_vel
 ```
 
-## Topics
+## Git Tags
 
-| Topic | Type | Direction |
-|-------|------|-----------|
-| `/cmd_vel` | `geometry_msgs/Twist` | command in |
-| `/odom` | `nav_msgs/Odometry` | published |
-| `/scan` | `sensor_msgs/LaserScan` | published (laser on) |
+- `multiple-robots` — Task 1 (two namespaced robots, independent control)
+- `robot-chase` — Task 2 (TF-based pursuit with safe-distance stop)
 
-## Notes
+## Author
 
-- Set the real laser mesh filename in `urdf/…urdf` and `xacro/laser_scanner.xacro` (replace `LASER_MESH.dae`).
-- Git tags: `initial-tag`, `task1`, `task2`.
+Dennis Gicheru

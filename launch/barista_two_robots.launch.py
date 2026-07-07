@@ -90,7 +90,7 @@ def generate_launch_description():
     gazebo = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(ros_gz_sim, 'launch', 'gz_sim.launch.py')),
-        launch_arguments={'gz_args': [world_file, ' -r -v 4']}.items(),
+        launch_arguments={'gz_args': [world_file, ' -r -v 1']}.items(),
     )
 
     # ── Shared bridge: clock + TF ────────────────────────────────────────────
